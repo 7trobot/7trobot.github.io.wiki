@@ -4,4 +4,9 @@ L'école d'ingé c'est super, on passe notre temps à faire de l'associatif (de 
 
 L'objectif de 7TRobot, est donc clair : profiter de notre recul et de nos années d'expérience depuis la fin de l'école d'ingé pour expérimenter, s'amuser, et documenter un projet de participation à la coupe de France de robotique ! Dans l'idéal, avec un maximum d'outils open source / open hardware pour favoriser le partage de connaissances à moindre coût ;)
 
+- [Software][soft]
+- [Hardware][hard]
+
 [coupe]: https://www.coupederobotique.fr/
+[soft]: https://github.com/7trobot/7trobot.github.io/wiki/Soft
+[hard]: https://github.com/7trobot/7trobot.github.io/wiki/Hard
