@@ -1,0 +1,1 @@
+Dans l'idéal, il faut détailler tous le matos utilisé.
