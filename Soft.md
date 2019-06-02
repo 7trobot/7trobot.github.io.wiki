@@ -1,3 +1,5 @@
+L'idée c'est de détailler ici tous les choix logiciels.
+
 - [Programmation][programmation]
 - [EDA (Electronic Design Automation)][eda]
 - [CAD (Computer Aided Design)][cad]
