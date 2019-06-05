@@ -1,5 +1,15 @@
 # Journal de bord ;)
 
+## 2019-06-05 Vidéo sur enseigner Rust et l'embarqué
+
+Je suis tombé sur cette vidéo :
+[OxidizeConf: Oliver Scherer - War stories from teaching Rust and Embedded simultaneously][youtube-teaching]
+qui est un retour d'expérience sur l'enseignement de Rust et de l'embarqué, super bien présenté.
+Son user sur github : [oli-obk][oli-obk].
+
+[youtube-teaching]: https://youtu.be/UT9Wlk64v7U
+[oli-obk]: https://github.com/oli-obk
+
 ## 2019-06-04 Commande de matos
 
 Pour pouvoir me lancer dans l'embarqué en Rust,
