@@ -4,6 +4,52 @@
 
 ![](https://7trobot.github.io/assets/wiki/img/stm32f3discovery.jpg)
 
+C'est parti pour la première partie du guide : compiler et flasher un programme en mode debug.
+Biensur, il faut tous les outils nécessaires au préalable,
+pour ça, il faut suivre le tuto.
+Mais ensuite, voici un petit récapitulatif des trucs utiles.
+
+```
+# Start openocd in the /tmp/ directory (in another terminal)
+cd /tmp
+openocd -f interface/stlink-v2-1.cfg -f target/stm32f3x.cfg
+
+# Build in cross compilation (from project root)
+cargo build --target thumbv7em-none-eabihf
+
+# Start GDB with our program
+arm-none-eabi-gdb -q target/thumbv7em-none-eabihf/debug/led-roulette
+
+# Connect to the openocd gdb server running by default on port 3333
+(gdb) target remote :3333
+
+# Flash the device
+(gdb) load
+
+# Add a breakpoint and run until reached
+(gdb) break main
+(gdb) continue
+
+# Change to src or asm text layout
+(gdb) layout src
+(gdb) layout asm
+
+# Step until next breakpoint, or one instruction
+(gdb) step
+(gdb) stepi
+
+# Print some data, or all local variables
+(gdb) print x
+(gdb) print &x
+(gdb) info locals
+
+# Reset microcontroller and stop at entry point
+(gdb) monitor reset halt
+
+# Quit GDB
+(gdb) quit
+```
+
 ## 2019-06-05 Vidéo sur enseigner Rust et l'embarqué
 
 Je suis tombé sur cette vidéo :
