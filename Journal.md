@@ -1,5 +1,9 @@
 # Journal de bord ;)
 
+## 2019-06-06 Réception de la STM32F3Discovery !
+
+![](https://7trobot.github.io/assets/wiki/img/stm32f3discovery.jpg)
+
 ## 2019-06-05 Vidéo sur enseigner Rust et l'embarqué
 
 Je suis tombé sur cette vidéo :
