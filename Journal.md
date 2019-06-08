@@ -26,22 +26,24 @@ arm-none-eabi-gdb -q target/thumbv7em-none-eabihf/debug/led-roulette
 # Flash the device
 (gdb) load
 
-# Add a breakpoint and run until reached
-(gdb) break main
-(gdb) continue
-
 # Change to src or asm text layout
 (gdb) layout src
 (gdb) layout asm
 
-# Step until next breakpoint, or one instruction
-(gdb) step
-(gdb) stepi
+# Navigating
+(gdb) break main    # Add a break point
+(gdb) continue      # Run until break point
+(gdb) next          # Next line without entering function
+(gdb) step          # Next line, can enter in functions
+(gdb) stepi         # Next assembly instruction
+(gdb) finish        # Run until return current function
 
-# Print some data, or all local variables
-(gdb) print x
-(gdb) print &x
-(gdb) info locals
+# Print some info
+(gdb) print x       # Print value
+(gdb) print &x      # Print reference
+(gdb) info locals   # Print all local variables
+(gdb) info args     # Print all function arguments
+(gdb) backtrace     # Print backtrace
 
 # Reset microcontroller and stop at entry point
 (gdb) monitor reset halt
