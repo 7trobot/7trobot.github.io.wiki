@@ -1,5 +1,56 @@
 # Journal de bord ;)
 
+## 2019-06-08 Led roulette !
+
+Aujourd'hui, on fait marcher les leds de la discovery !
+On se base sur une "crate" (bibliothèque Rust) auxiliaire fournie par le tuto,
+qui apporte une interface haut-niveau pour allumer les leds et mettre le programme en pause.
+On peut très facilement faire clignoter une led avec le programme suivant.
+
+```
+use aux5::{entry, prelude::*, Delay, Leds};
+
+#[entry]
+fn main() -> ! {
+    let (mut delay, mut leds): (Delay, Leds) = aux5::init();
+    loop {
+        leds[0].on();
+        delay.delay_ms(500);
+
+        leds[0].off();
+        delay.delay_ms(500);
+    }
+}
+```
+
+Et maintenant que l'on sait faire ça, on peut coder une "led-roulette"
+comme dans le gif animé ci-dessous.
+
+![led roulette gif](https://i.imgur.com/0k1r2Lc.gif)
+
+Le programme est super simple.
+On peut représenter l'état des leds par le schéma suivant.
+
+![led roulette](https://7trobot.github.io/assets/wiki/img/led-roulette.png)
+
+On a un compteur incrémental circulaire modulo 8 (0, ... 7, 0, ...).
+Quand le compteur vaut (i), on allume la led numéro (i) et on éteint la led numéro (i-2), le tout modulo 8.
+Mais comme on manipule des indices, de type `usize`, on peut pas faire (i-2) car ca risque de faire un nombre négatif.
+Comme tout est modulo 8, c'est simple il suffit de faire (i+6) % 8 et le tour est joué.
+On a donc le code suivant.
+
+```
+let (mut delay, mut leds): (Delay, Leds) = aux5::init();
+let period = 100_u16;
+let mut i = 0;
+loop {
+	leds[i].on();
+	leds[(i + 6) % 8].off();
+	delay.delay_ms(period);
+	i = (i + 1) % 8;
+}
+```
+
 ## 2019-06-06 Réception de la STM32F3Discovery !
 
 ![](https://7trobot.github.io/assets/wiki/img/stm32f3discovery.jpg)
