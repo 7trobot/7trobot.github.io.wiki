@@ -1,2 +1,2 @@
-- http://www.kicad-pcb.org/
-- https://upverter.com/
+- https://www.kicad.org
+- https://upverter.com
